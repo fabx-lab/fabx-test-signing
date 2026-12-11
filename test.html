@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{margin:0;background:#f3f5f1;color:#17332c;font:16px/1.65 system-ui,sans-serif}main{max-width:760px;margin:3rem auto;padding:2rem;background:white;border-top:4px solid #26705d}h1,h2{line-height:1.25}li{padding:.6rem 0;border-bottom:1px solid #ddd}code,pre{overflow-wrap:anywhere;white-space:pre-wrap;font-size:.82rem}button,a{color:#145a47}button{background:#e0efe7;border:0;border-radius:5px;padding:.65rem 1rem;cursor:pointer;font:inherit}button:disabled{opacity:.45}output{display:block;overflow-wrap:anywhere}details{font-size:.9rem}@media(max-width:600px){main{margin:0;padding:1rem}}
 </style><main><h1>维修与生态投票 · 公开测试</h1><p>使用独立测试矿池和 tFAB。X Layer 主网 Gas 和 OKB 维修费实际扣款，存入的测试材料永久锁定。</p>
 <button id="connect">连接钱包</button> <button id="refresh">刷新</button><output id="status" role="status"></output>
-<section><h2>测试矿机</h2><label>测试 CPU 的矿机编号 <input id="miner" type="number" min="1" value="1"></label>
+<section><h2>测试矿机</h2><p>新机从 1,000 点开始，开挖后即可试修。老机首次有 2,000 点，低于 1,000 点才需要维修。</p><label>测试 CPU 的矿机编号 <input id="miner" type="number" min="1" value="1"></label>
 <button id="quote">查耐久和报价</button><output id="cost"></output>
 <p><button id="start">开始挖矿（未验证池）</button> <button id="claim">领取 tFAB</button></p>
 <p><label>存入材料 <select id="material"><option value="0">NAND</option><option value="1">LATCH</option></select> <input type="number" min="1" value="1" id="qty"></label> <button id="depositMat">永久锁入</button></p>
@@ -12,4 +12,5 @@
 <p><label>数量（tFAB） <input id="amount" value="1" inputmode="decimal"></label></p><button id="approve">授权此数量</button> <button id="stake">质押</button> <button id="withdraw">取回可用质押</button>
 <p><label>应用 <select id="app"></select></label> <button id="vote">投票</button></p>
 <button id="settle">结算一个已结束的周</button><p><label>已结算周编号 <input id="week" type="number" min="0"></label> <button id="pay">发到所选应用测试地址</button></p></section>
+<section id="settings" hidden><h2>测试 owner 设置</h2><label>每 120 算力修满用料（颗） <input id="rate" inputmode="decimal"></label> <button id="setRate">更新基础费率</button><p>造机用料的 10% 封顶继续生效。</p></section>
 <a href="index.html">查看测试部署</a></main><script src="test.js" defer></script></html>
