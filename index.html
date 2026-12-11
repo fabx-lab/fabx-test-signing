@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FabX 公开测试部署</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f1;color:#17332c;font:16px/1.65 system-ui,sans-serif}main{max-width:760px;margin:3rem auto;padding:2rem;background:white;border-top:4px solid #26705d}h1,h2{line-height:1.25}li{padding:.6rem 0;border-bottom:1px solid #ddd}code,pre{overflow-wrap:anywhere;white-space:pre-wrap;font-size:.82rem}button,a{color:#145a47}button{background:#e0efe7;border:0;border-radius:5px;padding:.65rem 1rem;cursor:pointer;font:inherit}button:disabled{opacity:.45}output{display:block;overflow-wrap:anywhere}details{font-size:.9rem}@media(max-width:600px){main{margin:0;padding:1rem}}
+</style><main><h1>FabX 公开测试部署</h1>
+<p>在 X Layer 主网（196）新建一套测试合约。每笔转账金额为 0，钱包会支付真实 OKB Gas。</p>
+<p>每 120 算力修满用 1 颗材料，最多收造机用料的 10%。维修材料永久锁仓。测试 FAB 排放的 15% 进生态金库，按周投票分配。</p>
+<p>请使用测试 owner 钱包 <code id="owner"></code>。每次确认一笔，刷新后可继续。</p>
+<button id="connect">连接钱包并检查部署</button> <button id="sign" disabled>签下一笔</button>
+<output id="status" role="status"></output><ol id="steps"></ol><details><summary>测试合约地址与交易清单</summary><pre id="contracts"></pre><a href="manifest.json">下载完整交易数据</a></details>
+<p><a href="test.html">打开维修与生态投票测试页</a></p></main><script src="sign.js" defer></script></html>
