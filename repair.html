@@ -1,0 +1,48 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FabX × IGNIX · 矿机代修接口</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ec;color:#163d35;font:16px/1.65 system-ui,sans-serif}
+main{width:min(100%,760px);margin:auto;padding:40px 26px}
+header{font-size:13px;letter-spacing:.06em;font-weight:700;color:#49746a}
+h1{font-size:30px;line-height:1.35;margin:8px 0 12px}p{margin:6px 0 14px}
+h2,summary{font-weight:650;font-size:17px;margin:0 0 8px}
+section,details{border-top:1px solid #cfd8d0;padding:16px 0 4px}
+code,pre{font:14px/1.6 ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+address,pre{display:block;background:#fffef9;padding:14px 16px;border-left:3px solid #b99640;font-style:normal;margin:16px 0}
+address code{display:block;font-size:13px}small{color:#536c61;font-size:14px}summary{cursor:pointer}b{color:#135e47}
+@media(max-width:480px){main{padding:24px 17px}h1{font-size:25px}address{padding:10px}}
+</style></head><body><main>
+<header>FabX × IGNIX　/　DEV 联调</header>
+<h1>矿机代修接口</h1>
+<p>由 IGNIX 指定的调用方付费，修满到 <b>1,000 点</b>。矿机不转手，待领 FAB 归当前托管地址，金库照常调用 <code>harvest</code> 收矿。</p>
+<address><b>仅限 dev · X Layer 主网 196</b>，Gas 和 OKB 费用真实发生。<br>调用 PodMining 代理<code>0xb43D04F6D2849b9f27cD024d116b7Cf6808Ba8A1</code>
+<small>确认 owner 升级完成、代理实现为以下地址后再接入</small><code>0x573a6d4270f31BbCA2E6a596E5A62B2F9f4F3978</code></address>
+<section><h2>01　核对矿机</h2>
+<p><code>key = minerKey(NFT合约, NFT编号)</code>。FABS 池用 <code>custodyOf(NFT编号)</code>，分红池用 <code>minerCustody(采购序号)</code> 取得 <code>expectedOwner</code>。须与 <code>ownerOf</code> 一致。dev 自测用测试 NFT 当前持有人。</p></section>
+<section><h2>02　读报价</h2>
+<p><code>durabilityOf(key)</code> 返回是否启用、剩余秒数、材料额度和 OKB 费用（wei）。仅当 <code>getMiner(key).status == 1</code>、已启用且剩余不足 3,600,000 秒时维修。零耐久可修。</p></section>
+<section><h2>03　选一种付款</h2>
+<b>OKB</b>　<code>repairWithOkbFor(key, expectedOwner, maxWei)</code>
+<p>随交易附带 <code>value = maxWei</code>，多余金额退给调用方，合约付款需能收款。</p>
+<b>材料</b>　<code>repairWithMaterialFor(key, expectedOwner, maxCredits)</code>
+<p>不附 OKB。扣锁仓合约（<code>repairConfig()</code> 第三项）中的 <code>credit(payer)</code>。1 颗 NAND 或 LATCH = 10¹⁸ 额度。材料转入后永久锁定。</p></section>
+<section><h2>04　检查回执</h2>
+<p>报价按秒变化，先设上限并模拟。回执核对 <code>Repaired(key, payer, credits, okbWei)</code>。OKB 付款时不再扣材料。超时先查原交易，转手或报价变化后重新核对。</p></section>
+<details><summary>展开复制 viem 接口与 dev 地址</summary>
+测试 NFT<code style="display:block">0x6D948C07887b228921d76bc270cCD63F1c42c9aB</code>材料锁仓合约<code style="display:block">0x386135930CE05A7B5E4C44c9F88f59b6426dfA67</code>
+<pre>import { parseAbi } from &#x27;viem&#x27;
+
+export const mining = parseAbi([
+  &#x27;function minerKey(address circuits,uint256 circuitId) pure returns (bytes32)&#x27;,
+  &#x27;function getMiner(bytes32 key) view returns ((address circuits, uint64 circuitId, uint32 taskId, uint32 gateCount, uint32 stateCount, uint32 depth, uint64 area, uint32 mult, uint64 since, uint8 status, address registrant, uint32 nandBurn, uint32 latchBurn, uint64 bstar, uint64 bonus, bool optimal, uint64 commitBlock, uint64 firstUnusedId, uint64 stopBlock, uint128 verifWeight, uint128 unverWeight, uint256 debt, uint32 boostBps))&#x27;,
+  &#x27;function durabilityOf(bytes32 key) view returns (bool enabled,uint64 remainingSeconds,uint256 credits,uint256 okbWei)&#x27;,
+  &#x27;function fullRepairCost(bytes32 key) view returns (uint256 credits,uint256 okbWei)&#x27;,
+  &#x27;function repairConfig() view returns (address processor,uint256 oldId,address materialLock,address treasury,uint256 okbHeld)&#x27;,
+  &#x27;function repairWithOkbFor(bytes32 key,address expectedOwner,uint256 maxWei) payable&#x27;,
+  &#x27;function repairWithMaterialFor(bytes32 key,address expectedOwner,uint256 maxCredits)&#x27;,
+  &#x27;event Repaired(bytes32 indexed key,address indexed payer,uint256 credits,uint256 okbWei)&#x27;,
+  &#x27;event Claimed(bytes32 indexed key,address indexed to,uint256 amount)&#x27;,
+])
+</pre></details>
+</main></body></html>
