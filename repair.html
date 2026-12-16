@@ -17,8 +17,8 @@ address code{display:block;font-size:13px}small{color:#536c61;font-size:14px}sum
 <h1>矿机代修接口</h1>
 <p>由 IGNIX 指定的调用方付费，修满到 <b>1,000 点</b>。矿机不转手，待领 FAB 归当前托管地址，金库照常调用 <code>harvest</code> 收矿。</p>
 <address><b>仅限 dev · X Layer 主网 196</b>，Gas 和 OKB 费用真实发生。<br>调用 PodMining 代理<code>0xb43D04F6D2849b9f27cD024d116b7Cf6808Ba8A1</code>
-<small>原代修实现</small><code>0x573a6d4270f31BbCA2E6a596E5A62B2F9f4F3978</code><small>本次结算升级后，代理地址与代修接口不变。新实现</small><code>0x8bFCeA883C99B525175f8659c146c25Dae7Ab47b</code></address>
-<p>升级后，全池同秒到期算一组。超过 32 组由 FabX Keeper 分批处理。此时收矿可能没有新 FAB 到账，待下次成功收矿再核对实际到账和领取事件。</p><section><h2>01　核对矿机</h2>
+<small>按秒结算版（区块 78620635 启用）</small><code>0x8bFCeA883C99B525175f8659c146c25Dae7Ab47b</code><small>市场兼容版（第 4 笔确认后生效）</small><code>0x7F5cfac28F7db83b55cCd978DB7d330C9d7Ff682</code><small>请核对链上实现，只调用上方矿池代理。两版的代修接口和收益归属相同。</small></address>
+<p>全池同秒到期算一组。超过 32 组由 FabX Keeper 分批处理。收矿后逐台核对领取事件、托管余额和金库入账。若仍有待领，清完积压后补收，再分账。</p><section><h2>01　核对矿机</h2>
 <p><code>key = minerKey(NFT合约, NFT编号)</code>。FABS 池用 <code>custodyOf(NFT编号)</code>，分红池用 <code>minerCustody(采购序号)</code> 取得 <code>expectedOwner</code>。须与 <code>ownerOf</code> 一致。dev 自测用测试 NFT 当前持有人。</p></section>
 <section><h2>02　读报价</h2>
 <p><code>durabilityOf(key)</code> 返回是否启用、剩余秒数、材料额度和 OKB 费用（wei）。仅当 <code>getMiner(key).status == 1</code>、已启用且剩余不足 3,600,000 秒时维修。零耐久可修。</p></section>
