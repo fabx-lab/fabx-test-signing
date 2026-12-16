@@ -1,11 +1,11 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FabX · dev 矿机代修升级</title><style>
+<title>FabX · dev 矿机到期结算升级</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f3f5f1;color:#17332c;font:16px/1.65 system-ui,sans-serif}main{max-width:760px;margin:3rem auto;padding:2rem;background:white;border-top:4px solid #26705d}h1,h2{line-height:1.25}li{padding:.6rem 0;border-bottom:1px solid #ddd}code,pre{overflow-wrap:anywhere;white-space:pre-wrap;font-size:.82rem}button,a{color:#145a47}button{background:#e0efe7;border:0;border-radius:5px;padding:.65rem 1rem;cursor:pointer;font:inherit}button:disabled{opacity:.45}output{display:block;overflow-wrap:anywhere}details{font-size:.9rem}@media(max-width:600px){main{margin:0;padding:1rem}}
-</style><main><h1>FabX · dev 矿机代修升级</h1>
+</style><main><h1>FabX · dev 矿机到期结算升级</h1>
 <p>在 X Layer 主网（196）升级原 dev 矿池（0xb43D…Ba8A1），不改生产或旧 tFAB 公测池。每笔转账金额为 0，钱包会支付真实 OKB Gas。</p>
-<p>允许第三方自费使用 OKB 或维修材料修满矿机。收益仍归当前持有人，不重置耐久、余额、投票或分配规则。</p>
+<p>同一秒到期的矿机一起结算。超过 32 组时由 Keeper 分批处理。保留矿机归属、已有收益、耐久和质押，维修与投票规则不变。</p>
 <p>测试 owner <code id="owner"></code></p>
-<p>共 4 笔。前三笔部署两个库和新实现，最后一笔切换 dev 矿池实现。每次确认一笔，刷新后可继续。</p>
+<p>共 6 笔。前 5 笔部署 4 个库和新实现。最后 1 笔升级原 dev 矿池，同时迁移已有到期队列。每次确认一笔，刷新后可继续。</p>
 <button id="connect">连接钱包并检查部署</button> <button id="sign" disabled>签下一笔</button>
-<output id="status" role="status"></output><ol id="steps"></ol><details><summary>测试合约地址与交易清单</summary><pre id="contracts"></pre><a href="dev.json">下载完整交易数据</a></details>
-<p><a href="https://dev.fabx.tech/pod">打开 dev 矿机页</a></p></main><script src="dev.js?v=808d7158f3bfa2a42732a6adef71e4788a8902138c65f67e18033c4ab1374b32" defer></script></html>
+<output id="status" role="status"></output><ol id="steps"></ol><details><summary>测试合约地址与交易清单</summary><pre id="contracts"></pre><a href="dev.json?v=1ceb48aad2e30f3f290d073e2868318b83dd689b73b7560e1a74f7f6c1054eef">下载完整交易数据</a></details>
+<p><a href="https://dev.fabx.tech/zh/pod">打开 dev 矿机页</a></p></main><script src="dev.js?v=1ceb48aad2e30f3f290d073e2868318b83dd689b73b7560e1a74f7f6c1054eef" defer></script></html>
